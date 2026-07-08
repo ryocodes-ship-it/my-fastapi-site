@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>FastAPI + Vue + SQLite</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>FastAPI + Vue + SQLite</h1>
+
+    <form @submit.prevent="addItem">
+      <input v-model="name" placeholder="名前を入力" />
+      <button type="submit">追加</button>
+    </form>
+
+    <ul>
+      <li v-for="item in items" :key="item.id">
+        {{ item.id }}：{{ item.name }}
+      </li>
+    </ul>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
